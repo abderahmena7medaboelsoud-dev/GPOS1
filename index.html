@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="نظام إدارة مشاريع التخرج - GPMS">
+  <title>GPMS — نظام إدارة مشاريع التخرج</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/layout.css">
+
+  <style>
+    /* Inline critical styles */
+    #main-app { display: none; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Topbar dynamic right position */
+    body:not(.sidebar-collapsed) #topbar { right: var(--sidebar-width); }
+    body.sidebar-collapsed #topbar { right: var(--sidebar-collapsed); }
+
+    /* Remove last border from project rows */
+    .last-no-border:last-child {
+      border-bottom: none !important;
+      padding-bottom: 0 !important;
+    }
+
+    /* Settings form group spacing */
+    .form-group + .form-group { margin-top: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       LOGIN SCREEN
+  ════════════════════════════════════════════ -->
+  <div id="login-screen">
+    <!-- Rendered by Auth.renderLogin() -->
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       MAIN APP SHELL
+  ════════════════════════════════════════════ -->
+  <div id="main-app">
+
+    <!-- Mobile Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- ── Sidebar ── -->
+    <aside id="sidebar">
+      <!-- Rendered by Components.renderSidebar() -->
+    </aside>
+
+    <!-- ── Top Bar ── -->
+    <header id="topbar">
+      <div class="topbar-start">
+        <!-- Mobile sidebar toggle -->
+        <button class="mobile-sidebar-toggle" onclick="App.toggleSidebar()" aria-label="فتح القائمة">
+          ☰
+        </button>
+
+        <!-- Page title + breadcrumb -->
+        <div class="topbar-page-title">
+          <h3>لوحة التحكم</h3>
+          <span class="breadcrumb">الرئيسية</span>
+        </div>
+      </div>
+
+      <div class="topbar-end">
+        <!-- Search -->
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="بحث... (Ctrl+K)" aria-label="بحث">
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle"
+                onclick="State.toggleTheme(); App.syncThemeToggle();"
+                aria-label="تبديل المظهر"
+                data-tooltip="تبديل المظهر">
+          <div class="theme-toggle-thumb">🌙</div>
+        </button>
+
+        <!-- Notifications -->
+        <div class="btn-icon notif-btn"
+             onclick="Toast.show('لديك 5 تنبيهات جديدة', 'warning')"
+             data-tooltip="التنبيهات">
+          🔔
+          <span class="notif-dot"></span>
+        </div>
+
+        <!-- User Avatar -->
+        <div class="topbar-avatar" onclick="Router.navigate('settings')" data-tooltip="الإعدادات">
+          <div class="avatar" style="cursor:pointer;">U</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Content Area ── -->
+    <main id="content-area">
+      <div id="page-content">
+        <!-- Page content rendered by Router -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       TOAST CONTAINER
+  ════════════════════════════════════════════ -->
+  <div id="toast-container"></div>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS (order matters)
+  ════════════════════════════════════════════ -->
+  <script src="js/state.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="components/components.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
